@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#5BA888" />
+  <title>慢病用药小管家 · 用心守护每一天</title>
+  <meta name="description" content="慢病用药小管家：从问诊到购药、用药再到复诊的一站式管理工具，帮你不漏服、不错买、不忘复诊。" />
+
+  <!-- 样式 -->
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/pages.css" />
+
+  <!-- Favicon (内嵌 SVG，体现温馨绿色药丸图标) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%2389D4A8'/%3E%3Cstop offset='1' stop-color='%235BA888'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='22' width='52' height='20' rx='10' fill='url(%23g)'/%3E%3Cpath d='M32 22v20' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- 顶部品牌栏 -->
+  <header class="app-header" role="banner">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="28" height="28">
+          <defs>
+            <linearGradient id="lg" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#89D4A8"/>
+              <stop offset="1" stop-color="#5BA888"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="22" width="52" height="20" rx="10" fill="url(#lg)"/>
+          <path d="M32 22v20" stroke="#fff" stroke-width="3"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>慢病用药小管家</h1>
+        <p>用心守护每一天</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="btnEnableNotify" class="btn-icon" title="开启提醒通知" aria-label="开启提醒">
+        🔔
+      </button>
+      <div class="user-chip" id="userChip" title="切换/编辑用户">
+        <span class="avatar" id="userAvatar">👵</span>
+        <span class="user-name" id="userName">未设置</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体布局：左侧导航 + 右侧内容区 -->
+  <div class="app-shell">
+    <!-- 侧边导航（移动端折叠） -->
+    <nav class="sidebar" id="sidebar" aria-label="主导航">
+      <ul class="nav-list">
+        <li><button class="nav-item active" data-page="dashboard"><span class="nav-icon">🏠</span><span>首页</span></button></li>
+        <li><button class="nav-item" data-page="profile"><span class="nav-icon">📋</span><span>我的档案</span></button></li>
+        <li><button class="nav-item" data-page="consult"><span class="nav-icon">🩺</span><span>问诊记录</span></button></li>
+        <li><button class="nav-item" data-page="medicine"><span class="nav-icon">💊</span><span>我的药箱</span></button></li>
+        <li><button class="nav-item" data-page="plan"><span class="nav-icon">⏰</span><span>用药计划</span></button></li>
+        <li><button class="nav-item" data-page="revisit"><span class="nav-icon">📅</span><span>复诊管理</span></button></li>
+        <li><button class="nav-item" data-page="notes"><span class="nav-icon">📈</span><span>健康笔记</span></button></li>
+      </ul>
+
+      <div class="sidebar-tip">
+        <p>💚 温馨提示</p>
+        <small>定时服药、规律复诊，是与慢病和平相处的良方。</small>
+      </div>
+    </nav>
+
+    <!-- 主内容区，每个页面以 .page 形式存在，运行时切换 -->
+    <main class="content" id="content" role="main">
+      <!-- 各页面将由 JS 渲染到这里 -->
+      <section class="page page-loading" id="pageLoading">
+        <div class="loading-card">
+          <div class="loading-spinner" aria-hidden="true"></div>
+          <p>正在为你准备健康管家...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 移动端底部 Tab（仅在小屏显示） -->
+  <nav class="bottom-tab" aria-label="移动端导航">
+    <button class="tab-item active" data-page="dashboard"><span>🏠</span><small>首页</small></button>
+    <button class="tab-item" data-page="medicine"><span>💊</span><small>药箱</small></button>
+    <button class="tab-item" data-page="plan"><span>⏰</span><small>用药</small></button>
+    <button class="tab-item" data-page="revisit"><span>📅</span><small>复诊</small></button>
+    <button class="tab-item" data-page="profile"><span>👤</span><small>我的</small></button>
+  </nav>
+
+  <!-- 全局模态框容器 -->
+  <div class="modal-root" id="modalRoot" aria-hidden="true"></div>
+
+  <!-- 全局 Toast 容器 -->
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+
+  <!-- 脚本：按依赖顺序加载 -->
+  <script src="scripts/utils.js"></script>
+  <script src="scripts/store.js"></script>
+  <script src="scripts/knowledge.js"></script>
+  <script src="scripts/achievements.js"></script>
+  <script src="scripts/notify.js"></script>
+  <script src="scripts/ui.js"></script>
+  <script src="scripts/pages/dashboard.js"></script>
+  <script src="scripts/pages/profile.js"></script>
+  <script src="scripts/pages/consult.js"></script>
+  <script src="scripts/pages/medicine.js"></script>
+  <script src="scripts/pages/plan.js"></script>
+  <script src="scripts/pages/revisit.js"></script>
+  <script src="scripts/pages/notes.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

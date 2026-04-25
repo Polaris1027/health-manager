@@ -1,0 +1,188 @@
+/* ============================================
+ * base.css —— 设计令牌、重置、全局排版
+ * 主题：温馨亲民绿色系 + 暖色点缀
+ * ============================================ */
+
+:root {
+  /* —— 主色：薄荷绿 / 草木绿 —— */
+  --color-primary: #5BA888;        /* 主色：稳重绿 */
+  --color-primary-light: #89D4A8;  /* 亮绿：渐变/高亮 */
+  --color-primary-soft: #E6F4EC;   /* 浅绿：背景/卡片 */
+  --color-primary-dark: #3F8A6E;   /* 深绿：强调文字 */
+
+  /* —— 暖色辅助 —— */
+  --color-warm: #FFB877;           /* 暖橙：提醒/购药 */
+  --color-warm-soft: #FFF0DD;
+  --color-coral: #FF8B7B;          /* 珊瑚：警示/库存不足 */
+  --color-coral-soft: #FFE5E0;
+  --color-sun: #FFD27D;            /* 暖黄：高亮、温馨提示 */
+
+  /* —— 中性色 —— */
+  --color-text: #2F3B36;
+  --color-text-secondary: #6B7A73;
+  --color-text-muted: #9AA8A1;
+  --color-border: #E2EBE5;
+  --color-bg: #F7FAF8;
+  --color-bg-card: #FFFFFF;
+  --color-divider: #EFF3F0;
+
+  /* —— 状态色 —— */
+  --color-success: #4CAF7A;
+  --color-warning: #E8A158;
+  --color-danger:  #E26A6A;
+  --color-info:    #5AA9D6;
+
+  /* —— 圆角 / 阴影 —— */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 6px rgba(91, 168, 136, 0.08);
+  --shadow-md: 0 6px 18px rgba(91, 168, 136, 0.12);
+  --shadow-lg: 0 12px 32px rgba(91, 168, 136, 0.16);
+
+  /* —— 间距 —— */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* —— 字号 —— */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 34px;
+
+  /* —— 过渡 —— */
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --duration: .25s;
+
+  /* —— 布局 —— */
+  --header-h: 64px;
+  --sidebar-w: 220px;
+  --bottom-tab-h: 60px;
+}
+
+/* —— 重置 —— */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: 600; line-height: 1.3; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: var(--color-primary-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* 滚动条美化（webkit） */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* 选区 */
+::selection { background: var(--color-primary-soft); color: var(--color-primary-dark); }
+
+/* 工具类 */
+.text-center { text-align: center; }
+.text-muted { color: var(--color-text-muted); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-primary { color: var(--color-primary-dark); }
+.text-warm { color: var(--color-warm); }
+.text-danger { color: var(--color-danger); }
+.text-success { color: var(--color-success); }
+
+.hidden { display: none !important; }
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+
+/* 入场动画 */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================
+ * 适老化大字模式（body.large-font）
+ *   - 基础字号 ×1.22
+ *   - 行高放大
+ *   - 按钮加高加厚
+ *   - 输入框加高
+ * ============================================ */
+body.large-font {
+  --fs-xs: 14px;
+  --fs-sm: 15px;
+  --fs-base: 17px;
+  --fs-md: 19px;
+  --fs-lg: 22px;
+  --fs-xl: 26px;
+  --fs-2xl: 32px;
+  --fs-3xl: 40px;
+  line-height: 1.75;
+}
+body.large-font .btn {
+  padding: 12px 22px;
+  font-weight: 600;
+}
+body.large-font .btn-sm {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+body.large-font .btn-lg {
+  padding: 16px 28px;
+  font-size: var(--fs-lg);
+}
+body.large-font .input,
+body.large-font .textarea,
+body.large-font .select {
+  padding: 14px 16px;
+}
+body.large-font .badge {
+  padding: 4px 12px;
+}
+body.large-font .nav-item {
+  padding: 14px 16px;
+}
+body.large-font .timeline-item .ti-time { width: 72px; }
+body.large-font .pill-icon { width: 64px; height: 64px; font-size: 32px; }

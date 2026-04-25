@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# 编辑器 / IDE
+.vscode/
+.idea/
+
+# WorkBuddy 工作目录（包含对话记忆、plan 文件等，不应公开）
+.workbuddy/
+
+# 日志
+*.log
+
+# 依赖（未来如有需要）
+node_modules/

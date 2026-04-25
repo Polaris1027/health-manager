@@ -1,0 +1,589 @@
+/* ============================================
+ * pages.css —— 各功能页面专属样式
+ * ============================================ */
+
+/* —— 页面通用头部 —— */
+.page-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: var(--space-5);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.page-header .page-title h2 {
+  font-size: var(--fs-xl);
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+.page-header .page-title p {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+.page-header .page-actions { display: flex; gap: var(--space-2); }
+
+/* ===== 仪表盘 ===== */
+.greeting-card {
+  background: linear-gradient(135deg, #6FC09A 0%, var(--color-primary) 60%, #3F8A6E 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin-bottom: var(--space-5);
+  position: relative;
+  overflow: hidden;
+}
+.greeting-card::after {
+  content: '💊';
+  position: absolute;
+  right: -12px; bottom: -16px;
+  font-size: 140px;
+  opacity: .14;
+  transform: rotate(-12deg);
+}
+.greeting-card h2 { font-size: var(--fs-2xl); margin-bottom: 6px; }
+.greeting-card p { opacity: .9; font-size: var(--fs-sm); }
+.greeting-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.greeting-stats .stat {
+  background: rgba(255, 255, 255, .15);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  text-align: center;
+}
+.greeting-stats .stat .num { font-size: var(--fs-xl); font-weight: 700; }
+.greeting-stats .stat .label { font-size: var(--fs-xs); opacity: .9; }
+@media (max-width: 600px) {
+  .greeting-stats { grid-template-columns: repeat(2, 1fr); }
+  .greeting-card { padding: var(--space-5); }
+  .greeting-card h2 { font-size: var(--fs-xl); }
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-4);
+}
+@media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr; } }
+
+/* 今日服药时间线 */
+.timeline {
+  display: flex; flex-direction: column; gap: var(--space-2);
+}
+.timeline-item {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  border: 1px solid transparent;
+  transition: all var(--duration) var(--ease);
+}
+.timeline-item.due {
+  border-color: var(--color-warm);
+  background: var(--color-warm-soft);
+}
+.timeline-item.done { opacity: .7; }
+.timeline-item.done .ti-name { text-decoration: line-through; color: var(--color-text-muted); }
+.timeline-item .ti-time {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  width: 60px;
+  font-size: var(--fs-md);
+  flex-shrink: 0;
+}
+.timeline-item .ti-body { flex: 1; min-width: 0; }
+.timeline-item .ti-name { font-weight: 500; color: var(--color-text); }
+.timeline-item .ti-meta { font-size: var(--fs-xs); color: var(--color-text-muted); }
+
+/* 提醒 / 库存警示 */
+.alert-list .list-item.warn { border-color: var(--color-warm); background: var(--color-warm-soft); }
+.alert-list .list-item.warn .li-icon { background: rgba(255, 184, 119, .25); }
+.alert-list .list-item.danger { border-color: var(--color-coral); background: var(--color-coral-soft); }
+.alert-list .list-item.danger .li-icon { background: rgba(255, 139, 123, .25); }
+
+/* ===== 我的档案 ===== */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+@media (max-width: 700px) { .profile-grid { grid-template-columns: 1fr; } }
+
+.disease-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.disease-tag {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: var(--fs-sm);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.disease-tag .x {
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  transition: color var(--duration) var(--ease);
+}
+.disease-tag .x:hover { color: var(--color-danger); }
+
+/* ===== 药箱 ===== */
+.med-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+.med-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  border: 1px solid var(--color-divider);
+  position: relative;
+  transition: all var(--duration) var(--ease);
+}
+.med-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.med-card .pill-icon {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  margin-bottom: var(--space-3);
+}
+.med-card .med-name {
+  font-weight: 600;
+  color: var(--color-text);
+  font-size: var(--fs-md);
+  margin-bottom: 4px;
+}
+.med-card .med-desc { font-size: var(--fs-xs); color: var(--color-text-muted); margin-bottom: var(--space-3); }
+.med-card .med-stock {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: var(--fs-sm); color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+.med-card .med-actions {
+  display: flex; gap: 6px;
+  margin-top: var(--space-3);
+}
+
+/* ===== 用药计划 ===== */
+.plan-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.plan-table thead th {
+  text-align: left;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+}
+.plan-table thead th:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.plan-table thead th:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.plan-table tbody td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-divider);
+  font-size: var(--fs-sm);
+}
+.plan-table tbody tr:hover td { background: #FBFEFC; }
+.time-chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: var(--fs-xs);
+  margin: 2px 4px 2px 0;
+}
+
+/* ===== 复诊管理 ===== */
+.revisit-card {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-4);
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-divider);
+  margin-bottom: var(--space-3);
+}
+.revisit-card.upcoming { border-color: var(--color-warm); background: var(--color-warm-soft); }
+.revisit-card.overdue { border-color: var(--color-coral); background: var(--color-coral-soft); }
+.revisit-card .date-block {
+  width: 64px; flex-shrink: 0;
+  text-align: center;
+  padding: var(--space-2);
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-divider);
+}
+.revisit-card .date-block .day {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  line-height: 1;
+}
+.revisit-card .date-block .ym {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+.revisit-card .rv-body { flex: 1; min-width: 0; }
+.revisit-card .rv-title { font-weight: 600; margin-bottom: 4px; }
+.revisit-card .rv-desc { font-size: var(--fs-xs); color: var(--color-text-secondary); }
+
+/* ===== 健康笔记 ===== */
+.metric-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.metric-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #FFFFFF, #F4FBF7);
+  border: 1px solid var(--color-divider);
+}
+.metric-card .m-label {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+.metric-card .m-value {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-top: 4px;
+}
+.metric-card .m-trend { font-size: var(--fs-xs); margin-top: 4px; }
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 240px;
+}
+.chart-container canvas { width: 100% !important; height: 100% !important; }
+
+/* ===== 问诊记录 ===== */
+.consult-card {
+  padding: var(--space-4);
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-divider);
+  margin-bottom: var(--space-3);
+  transition: all var(--duration) var(--ease);
+}
+.consult-card:hover { box-shadow: var(--shadow-sm); }
+.consult-card .ck-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+.consult-card .ck-doctor {
+  display: flex; align-items: center; gap: 8px;
+  font-size: var(--fs-sm); color: var(--color-text-secondary);
+}
+.consult-card .ck-disease {
+  font-weight: 600; color: var(--color-text);
+  font-size: var(--fs-md);
+  margin-bottom: 6px;
+}
+.consult-card .ck-meta {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-top: var(--space-2);
+}
+
+/* ===== 引导 / 帮助小卡 ===== */
+.tip-card {
+  background: var(--color-warm-soft);
+  border-left: 4px solid var(--color-warm);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  color: #8C5E2A;
+  margin-bottom: var(--space-4);
+}
+.tip-card strong { color: #6E4319; }
+
+/* ===== 紧急提醒气泡（仪表盘） ===== */
+.urgent-bubble {
+  background: linear-gradient(135deg, #FFF6E8, #FFECD1);
+  border: 1.5px solid #FFB877;
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  box-shadow: 0 4px 14px rgba(255, 184, 119, .18);
+  animation: ubPulse 3s infinite ease-in-out;
+}
+@keyframes ubPulse {
+  0%, 100% { box-shadow: 0 4px 14px rgba(255, 184, 119, .18); }
+  50%      { box-shadow: 0 6px 22px rgba(255, 184, 119, .32); }
+}
+.urgent-bubble .ub-head {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; color: #8C5E2A;
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-md);
+}
+.urgent-bubble .ub-emoji { font-size: 20px; }
+.urgent-bubble .ub-count {
+  margin-left: auto;
+  font-size: var(--fs-xs); font-weight: 500;
+  color: #A66B1A;
+  background: rgba(255,255,255,.6);
+  padding: 2px 10px; border-radius: var(--radius-pill);
+}
+.urgent-bubble .ub-list { display: flex; flex-direction: column; gap: 8px; }
+.urgent-bubble .ub-item {
+  display: flex; align-items: center; gap: var(--space-3);
+  background: #fff; border-radius: var(--radius-md);
+  padding: 10px 14px;
+}
+.urgent-bubble .ub-icon {
+  width: 36px; height: 36px; flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--color-warm-soft);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.urgent-bubble .ub-body { flex: 1; min-width: 0; }
+.urgent-bubble .ub-title { font-weight: 600; color: var(--color-text); font-size: var(--fs-sm); }
+.urgent-bubble .ub-desc  { font-size: var(--fs-xs); color: var(--color-text-muted); margin-top: 2px; }
+
+/* ===== 依从性环形图 ===== */
+.adh-top {
+  display: flex; align-items: center; gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.adh-ring { flex-shrink: 0; }
+.adh-info { flex: 1; min-width: 0; }
+.adh-grade { font-size: var(--fs-md); font-weight: 700; margin-bottom: 6px; }
+.adh-stat { display: flex; gap: 16px; flex-wrap: wrap; }
+.adh-worst {
+  margin-top: 8px; font-size: var(--fs-xs);
+  color: var(--color-text-secondary);
+  background: var(--color-coral-soft);
+  padding: 6px 10px; border-radius: var(--radius-md);
+}
+.adh-bars {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-divider);
+}
+.adh-bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.adh-bar-wrap {
+  height: 64px; width: 100%;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.adh-bar {
+  width: 70%; max-width: 20px;
+  border-radius: 4px 4px 0 0;
+  transition: height .4s var(--ease);
+}
+.adh-bar-label { font-size: 10px; color: var(--color-text-muted); }
+
+/* ===== 药物相互作用卡片 ===== */
+.interaction-card { border-left: 4px solid var(--color-warm); }
+.interaction-list { display: flex; flex-direction: column; gap: var(--space-3); }
+.interaction-item {
+  display: flex; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-warm-soft);
+  border: 1px solid rgba(255,184,119,.5);
+}
+.interaction-item.danger {
+  background: var(--color-coral-soft);
+  border-color: rgba(255, 139, 123, .5);
+}
+.interaction-item .int-icon {
+  font-size: 24px; flex-shrink: 0;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+}
+.interaction-item .int-body { flex: 1; min-width: 0; }
+.interaction-item .int-title { font-weight: 600; color: var(--color-text); margin-bottom: 4px; }
+.interaction-item .int-desc  { font-size: var(--fs-sm); color: var(--color-text-secondary); line-height: 1.6; }
+.interaction-item .int-drugs {
+  margin-top: 6px; font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* 药品卡片 · 饮食禁忌小条 */
+.med-card .med-diet {
+  margin-top: var(--space-2);
+  display: flex; align-items: flex-start; gap: 6px;
+  font-size: var(--fs-xs);
+  color: #8C5E2A;
+  background: var(--color-warm-soft);
+  padding: 6px 10px; border-radius: var(--radius-sm);
+  line-height: 1.5;
+}
+.med-card .med-diet .diet-icon { flex-shrink: 0; }
+
+/* 药品详情弹窗饮食禁忌列表 */
+.diet-box {
+  background: var(--color-warm-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+.diet-box h4 {
+  font-size: var(--fs-base);
+  color: #8C5E2A;
+  margin-bottom: 8px;
+}
+.diet-box ul { padding-left: 20px; }
+.diet-box li { font-size: var(--fs-sm); color: #6E4319; line-height: 1.8; list-style: disc; }
+
+/* ===== 成就徽章墙 ===== */
+.badge-wall h3 { color: var(--color-primary-dark); }
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-3);
+}
+.badge-tile {
+  position: relative;
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  border: 1px solid var(--color-divider);
+  text-align: center;
+  filter: grayscale(.95);
+  opacity: .72;
+  transition: all var(--duration) var(--ease);
+}
+.badge-tile:hover { transform: translateY(-2px); }
+.badge-tile.unlocked {
+  filter: none; opacity: 1;
+  background: linear-gradient(135deg, #FFFAE8, #FFF0D1);
+  border-color: #FFD27D;
+  box-shadow: 0 4px 14px rgba(255, 210, 125, .22);
+}
+.badge-tile.unlocked::after {
+  content: '★';
+  position: absolute;
+  top: 6px; right: 10px;
+  color: #FFB500;
+  font-size: 14px;
+}
+.badge-tile .bt-icon {
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.badge-tile .bt-name {
+  font-weight: 600;
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  margin-bottom: 2px;
+}
+.badge-tile .bt-desc {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  min-height: 30px;
+  margin-bottom: 6px;
+}
+.badge-tile .bt-done {
+  color: #C8911B;
+  font-weight: 600;
+  font-size: var(--fs-xs);
+}
+.badge-tile .bt-prog { font-size: 11px; }
+.badge-tile .bt-prog-bar {
+  height: 4px;
+  background: var(--color-divider);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.badge-tile .bt-prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #89D4A8, #5BA888);
+  transition: width .4s var(--ease);
+}
+.badge-tile .bt-prog-text {
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+/* ===== 偏好设置 ===== */
+.pref-list { display: flex; flex-direction: column; gap: var(--space-3); }
+.pref-item {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+}
+.pref-item .pi-body { flex: 1; min-width: 0; }
+.pref-item .pi-title { font-weight: 600; margin-bottom: 2px; }
+.pref-item .pi-desc { font-size: var(--fs-xs); color: var(--color-text-muted); line-height: 1.5; }
+
+/* 个人档案头像区 */
+.profile-avatar-row {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px dashed var(--color-divider);
+}
+.profile-avatar {
+  width: 72px; height: 72px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--color-primary-soft), #D8EDE2);
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 40px;
+}
+.profile-main .profile-name {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--color-text);
+}
+.profile-main .profile-sub {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+.sos-btn {
+  display: flex !important; align-items: center; justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: var(--fs-md) !important;
+  background: linear-gradient(135deg, #FFA196, #FF7A68) !important;
+  color: #fff !important;
+  padding: 12px 20px !important;
+}
+.sos-btn:hover { box-shadow: 0 6px 18px rgba(255, 122, 104, .32); }
+
+/* ===== 周期性检查 ===== */
+.periodic-list { display: flex; flex-direction: column; gap: 8px; }
+.periodic-item {
+  display: flex; align-items: center;
+  padding: 10px 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-divider);
+}
+.periodic-item .pi-left { flex: 1; min-width: 0; }
+.periodic-item .pi-name { font-weight: 500; color: var(--color-text); font-size: var(--fs-sm); }
+.periodic-item .pi-note { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
+.periodic-item .pi-right { text-align: right; flex-shrink: 0; }
+.periodic-item .pi-dis { font-size: 11px; color: var(--color-text-muted); margin-top: 4px; }
+
+/* ===== 快捷按钮（统一风格） ===== */
+.quick-btn {
+  padding: 14px 8px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--color-bg);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  transition: all var(--duration) var(--ease);
+}
+.quick-btn:hover {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-light);
+  transform: translateY(-2px);
+}
